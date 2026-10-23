@@ -1,0 +1,14 @@
+{
+  "project": "GRDR Core OSS",
+  "snapshot_version": "4.5.9-oss.1",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Yang Yue",
+  "upstream_repository": "https://github.com/yangyuezh/grdr-core",
+  "upstream_visibility_at_export": "private",
+  "upstream_version": "4.5.9",
+  "upstream_commit": "49d2f906f7ec587c3edd1e5f9181931ad1c8e6b3",
+  "prepared_on": "2026-10-23",
+  "history_imported": false,
+  "release_attachments_imported": false,
+  "database_state_imported": false
+}
