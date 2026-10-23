@@ -2,6 +2,7 @@ name: Validate GRDR
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -13,10 +14,13 @@ jobs:
     timeout-minutes: 10
     env:
       GRDR_ROOT: ${{ github.workspace }}
-      GRDR_STATE_ROOT: ${{ runner.temp }}/grdr-oss-state
-      GRDR_SNAPSHOT_CACHE_ROOT: ${{ runner.temp }}/grdr-oss-state/cache
     steps:
       - uses: actions/checkout@v4
+      - name: Configure isolated state
+        shell: bash
+        run: |
+          printf 'GRDR_STATE_ROOT=%s/grdr-oss-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'GRDR_SNAPSHOT_CACHE_ROOT=%s/grdr-oss-state/cache\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
